@@ -155,6 +155,11 @@ export const now = defineWidget({
 const recentOptions = t.object({
   ...common,
   ...listOptions({ layouts: ['one-line', 'detailed'] }),
+  showHeading: t.boolean({
+    default: false,
+    label: L('Show the heading', 'Mostrar el encabezado', 'Überschrift zeigen', '显示标题', '顯示標題'),
+    help: L('"Recent calls" over the list, in the second language too if one is set.', '«Últimas llamadas» encima de la lista, también en el segundo idioma si hay uno.', '„Letzte Aufrufe“ über der Liste, auch in der zweiten Sprache, wenn eine gewählt ist.', '在列表上方显示「最近叫号」，如设置了第二语言也一并显示。', '在清單上方顯示「最近叫號」，如設定了第二語言也一併顯示。'),
+  }),
   hideLatest: t.boolean({
     default: false,
     label: L('Leave out the latest call', 'Dejar fuera la última llamada', 'Letzten Aufruf auslassen', '不列出最新叫号', '不列出最新叫號'),

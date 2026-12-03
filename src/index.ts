@@ -46,16 +46,16 @@ export default definePlugin({
       name: L('Waiting room', 'Sala de espera', 'Wartezimmer', '候诊室', '候診室'),
       icon: 'armchair',
       wide: [
-        { x: 0, y: 0, w: 0.62, h: 1, widgets: ['now'], chrome: 'bare' },
-        { x: 0.62, y: 0, w: 0.38, h: 1, widgets: [['recent', { hideLatest: true }]] },
+        { x: 0, y: 0, w: 0.66, h: 1, widgets: ['now'], chrome: 'bare' },
+        { x: 0.66, y: 0, w: 0.34, h: 1, widgets: [['recent', { hideLatest: true, showHeading: true, rows: 5 }]] },
       ],
       square: [
         { x: 0, y: 0, w: 1, h: 0.58, widgets: ['now'], chrome: 'bare' },
-        { x: 0, y: 0.58, w: 1, h: 0.42, widgets: [['recent', { hideLatest: true }]] },
+        { x: 0, y: 0.58, w: 1, h: 0.42, widgets: [['recent', { hideLatest: true, showHeading: true, rows: 5 }]] },
       ],
       tall: [
         { x: 0, y: 0, w: 1, h: 0.5, widgets: ['now'], chrome: 'bare' },
-        { x: 0, y: 0.5, w: 1, h: 0.5, widgets: [['recent', { hideLatest: true }]] },
+        { x: 0, y: 0.5, w: 1, h: 0.5, widgets: [['recent', { hideLatest: true, showHeading: true, rows: 5 }]] },
       ],
     },
   ],

@@ -2,6 +2,7 @@
 import { L } from './i18n.ts';
 
 export const NOW_CALLING = L('Now calling', 'Llamando', 'Aufruf', '正在叫号', '正在叫號');
+export const RECENT_CALLS = L('Recent calls', 'Últimas llamadas', 'Letzte Aufrufe', '最近叫号', '最近叫號');
 export const GO_TO = L('Please go to', 'Pase a', 'Bitte zu', '请前往', '請前往');
 export const RECENT = L('Recent calls', 'Últimas llamadas', 'Letzte Aufrufe', '最近叫号', '最近叫號');
 export const WAIT = L('Please wait, you will be called', 'Espere, por favor: le llamaremos', 'Bitte warten Sie, Sie werden aufgerufen', '请稍候，叫到您时会显示在这里', '請稍候，叫到您時會顯示在這裡');
