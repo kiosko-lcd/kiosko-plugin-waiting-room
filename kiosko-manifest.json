@@ -1,0 +1,1233 @@
+{
+  "manifest": 1,
+  "id": "waiting-room",
+  "package": "kiosko-plugin-waiting-room",
+  "name": {
+    "en": "Waiting room",
+    "es": "Sala de espera",
+    "de": "Wartezimmer",
+    "zh-Hans": "候诊室",
+    "zh-Hant": "候診室"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "A call display for waiting rooms: the ticket or patient code called and where to go (a room, a desk, a box), huge and readable from across the room, with the last calls under it. Calls come from a queue system, a receptionist’s script or Home Assistant, through Kiosko’s push API, an MQTT topic or a JSON list. Identifiers only, never names unless you allow it; calls leave the screen on their own. No sound: screens have none.",
+    "es": "Un llamador para salas de espera: el turno o el código de paciente llamado y adónde ir (una consulta, una ventanilla, un box), enorme y legible desde el otro lado de la sala, con las últimas llamadas debajo. Las llamadas llegan de un sistema de turnos, un script de recepción o Home Assistant, por la API de push de Kiosko, un tema MQTT o una lista JSON. Solo identificadores, nunca nombres salvo que lo permitas; las llamadas se van solas de la pantalla. Sin sonido: las pantallas no tienen.",
+    "de": "Eine Aufrufanzeige für Wartezimmer: die aufgerufene Nummer oder Patientenkennung und wohin (ein Sprechzimmer, ein Schalter, eine Kabine), groß und quer durch den Raum lesbar, darunter die letzten Aufrufe. Aufrufe kommen von einem Aufrufsystem, einem Skript am Empfang oder Home Assistant, über Kioskos Push-API, ein MQTT-Topic oder eine JSON-Liste. Nur Kennungen, nie Namen, außer du erlaubst es; Aufrufe verschwinden von selbst. Ohne Ton: Bildschirme haben keinen.",
+    "zh-Hans": "候诊室叫号屏：显示被叫到的排队号或患者编码以及要去的地方（诊室、窗口、治疗位），字体巨大，在候诊室另一端也能看清，下方列出最近的叫号。叫号来自叫号系统、前台脚本或 Home Assistant，通过 Kiosko 的推送 API、MQTT 主题或 JSON 列表传入。只显示编号，除非您允许，否则绝不显示姓名；叫号会自动从屏幕上消失。没有声音：屏幕没有扬声器。",
+    "zh-Hant": "候診室叫號螢幕：顯示被叫到的排隊號或病患編碼以及要去的地方（診間、窗口、治療位），字體巨大，在候診室另一端也能看清，下方列出最近的叫號。叫號來自叫號系統、櫃台腳本或 Home Assistant，透過 Kiosko 的推送 API、MQTT 主題或 JSON 列表傳入。只顯示編號，除非您允許，否則絕不顯示姓名；叫號會自動從螢幕上消失。沒有聲音：螢幕沒有喇叭。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-waiting-room#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-waiting-room",
+  "icon": "megaphone",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "info"
+  ],
+  "tags": [
+    "waiting room",
+    "queue",
+    "ticket",
+    "call",
+    "clinic",
+    "reception"
+  ],
+  "permissions": {
+    "network": [
+      "user"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "waiting-room/mqtt: url",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "waiting-room/mqtt: password",
+      "risk": [],
+      "secret": true
+    },
+    {
+      "path": "waiting-room/queue: url",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "waiting-room/queue: token",
+      "risk": [],
+      "secret": true
+    }
+  ],
+  "requires": [],
+  "optional": [
+    {
+      "type": "core/push",
+      "plugin": "core"
+    }
+  ],
+  "widgets": [
+    {
+      "type": "waiting-room/now",
+      "name": {
+        "en": "Now calling",
+        "es": "Llamada actual",
+        "de": "Aktueller Aufruf",
+        "zh-Hans": "当前叫号",
+        "zh-Hant": "目前叫號"
+      },
+      "description": {
+        "en": "The latest call, huge and readable from across the room: the ticket or code, an arrow, and where to go. A new call pulses calmly and stays framed for a while; a second call says so. With no calls, a calm word to whoever waits.",
+        "es": "La última llamada, enorme y legible desde el otro lado de la sala: el turno o el código, una flecha y adónde ir. Una llamada nueva late suavemente y se queda enmarcada un rato; una segunda llamada lo dice. Sin llamadas, unas palabras tranquilas para quien espera.",
+        "de": "Der letzte Aufruf, groß und quer durch den Raum lesbar: Nummer oder Code, ein Pfeil und wohin. Ein neuer Aufruf pulsiert ruhig und bleibt eine Weile gerahmt; ein zweiter Aufruf sagt es. Ohne Aufrufe ein ruhiges Wort an die Wartenden.",
+        "zh-Hans": "最新的叫号，字体巨大，在候诊室另一端也能看清：号码或编码、箭头和要去的地方。新叫号会柔和地闪动，并保持边框突出一段时间；再次叫号会标明。没有叫号时，向等候的人显示一句安心的话。",
+        "zh-Hant": "最新的叫號，字體巨大，在候診室另一端也能看清：號碼或編碼、箭頭和要去的地方。新叫號會柔和地閃動，並保持邊框突出一段時間；再次叫號會標明。沒有叫號時，向等候的人顯示一句安心的話。"
+      },
+      "icon": "megaphone",
+      "category": "info",
+      "tags": [
+        "waiting room",
+        "queue",
+        "ticket",
+        "call",
+        "clinic",
+        "reception"
+      ],
+      "size": {
+        "min": {
+          "w": 200,
+          "h": 100
+        },
+        "preferred": {
+          "w": 960,
+          "h": 440
+        }
+      },
+      "chrome": "bare",
+      "sources": [
+        "core/push",
+        "waiting-room/mqtt",
+        "waiting-room/queue"
+      ],
+      "options": {
+        "default": {
+          "pushName": "waiting-room",
+          "zones": [],
+          "services": [],
+          "maxAgeMs": 1800000,
+          "highlightMs": 20000,
+          "showService": true,
+          "showNotes": true,
+          "showNames": false,
+          "maskIds": false,
+          "idChars": 3,
+          "secondLanguage": "none",
+          "alertOnCall": false
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "pushName": {
+            "title": "Push name",
+            "description": "Made in Settings → Push. Calls are sent to POST /api/push/<name> on this computer; MQTT and a queue list, in Settings → Data sources, also work from other machines.",
+            "default": "waiting-room",
+            "x-ui": {
+              "label": {
+                "en": "Push name",
+                "es": "Nombre de push",
+                "de": "Push-Name",
+                "zh-Hans": "推送名称",
+                "zh-Hant": "推送名稱"
+              },
+              "help": {
+                "en": "Made in Settings → Push. Calls are sent to POST /api/push/<name> on this computer; MQTT and a queue list, in Settings → Data sources, also work from other machines.",
+                "es": "Se crea en Ajustes → Push. Las llamadas se envían a POST /api/push/<nombre> en este ordenador; MQTT y una lista de turnos, en Ajustes → Fuentes de datos, sirven también desde otros equipos.",
+                "de": "Wird unter Einstellungen → Push angelegt. Aufrufe gehen an POST /api/push/<name> auf diesem Rechner; MQTT und eine Aufrufliste unter Einstellungen → Datenquellen gehen auch von anderen Rechnern.",
+                "zh-Hans": "在 设置 → 推送 中创建。叫号发送到本机的 POST /api/push/<名称>；在 设置 → 数据源 中设置的 MQTT 和叫号列表也可从其他设备使用。",
+                "zh-Hant": "在 設定 → 推送 中建立。叫號傳送到本機的 POST /api/push/<名稱>；在 設定 → 資料來源 中設定的 MQTT 和叫號列表也可從其他裝置使用。"
+              },
+              "choices": {
+                "source": "core/push",
+                "list": "names"
+              }
+            },
+            "type": "string"
+          },
+          "zones": {
+            "title": "Destinations",
+            "description": "Only calls to these, for a screen by one corridor: Room*, Desk 1, !Bay*. Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Destinations",
+                "es": "Destinos",
+                "de": "Ziele",
+                "zh-Hans": "去向",
+                "zh-Hant": "去向"
+              },
+              "help": {
+                "en": "Only calls to these, for a screen by one corridor: Room*, Desk 1, !Bay*. Empty: all.",
+                "es": "Solo las llamadas a estos, para una pantalla de un pasillo: Consulta*, Ventanilla 1, !Box*. Vacío: todas.",
+                "de": "Nur Aufrufe dorthin, für einen Bildschirm in einem Gang: Sprechzimmer*, Schalter 1, !Kabine*. Leer: alle.",
+                "zh-Hans": "只显示前往这些地方的叫号，用于某条走廊的屏幕：*诊室、1号窗口、!*治疗位。留空：全部。",
+                "zh-Hant": "只顯示前往這些地方的叫號，用於某條走廊的螢幕：*診間、1號窗口、!*治療位。留空：全部。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "services": {
+            "title": "Services",
+            "description": "Only calls of these services (Radiology, Lab*). Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Services",
+                "es": "Servicios",
+                "de": "Dienste",
+                "zh-Hans": "科室",
+                "zh-Hant": "科別"
+              },
+              "help": {
+                "en": "Only calls of these services (Radiology, Lab*). Empty: all.",
+                "es": "Solo las llamadas de estos servicios (Radiología, Análisis*). Vacío: todas.",
+                "de": "Nur Aufrufe dieser Dienste (Radiologie, Labor*). Leer: alle.",
+                "zh-Hans": "只显示这些科室的叫号（放射科、检验*）。留空：全部。",
+                "zh-Hant": "只顯示這些科別的叫號（放射科、檢驗*）。留空：全部。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "maxAgeMs": {
+            "title": "A call stays for",
+            "description": "Then it leaves the screen. A call can say its own (ttlMs).",
+            "default": 1800000,
+            "x-ui": {
+              "label": {
+                "en": "A call stays for",
+                "es": "Una llamada se queda",
+                "de": "Ein Aufruf bleibt",
+                "zh-Hans": "叫号保留",
+                "zh-Hant": "叫號保留"
+              },
+              "help": {
+                "en": "Then it leaves the screen. A call can say its own (ttlMs).",
+                "es": "Después sale de la pantalla. Una llamada puede traer la suya (ttlMs).",
+                "de": "Danach verschwindet er. Ein Aufruf kann seine eigene Dauer mitbringen (ttlMs).",
+                "zh-Hans": "之后从屏幕上消失。叫号可自带时长（ttlMs）。",
+                "zh-Hant": "之後從螢幕上消失。叫號可自帶時長（ttlMs）。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "highlightMs": {
+            "title": "A new call stands out for",
+            "description": "Framed and lit, after a short, calm pulse (no sound: screens have none).",
+            "default": 20000,
+            "x-ui": {
+              "label": {
+                "en": "A new call stands out for",
+                "es": "Una llamada nueva destaca durante",
+                "de": "Ein neuer Aufruf hebt sich ab für",
+                "zh-Hans": "新叫号突出显示",
+                "zh-Hant": "新叫號突出顯示"
+              },
+              "help": {
+                "en": "Framed and lit, after a short, calm pulse (no sound: screens have none).",
+                "es": "Enmarcada e iluminada, tras un pulso corto y suave (sin sonido: las pantallas no tienen).",
+                "de": "Gerahmt und hervorgehoben, nach einem kurzen, ruhigen Pulsieren (ohne Ton: Bildschirme haben keinen).",
+                "zh-Hans": "短暂柔和地闪动后，以边框和底色突出（无声音：屏幕没有声音）。",
+                "zh-Hant": "短暫柔和地閃動後，以邊框和底色突出（無聲音：螢幕沒有聲音）。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "showService": {
+            "title": "Show the service",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show the service",
+                "es": "Mostrar el servicio",
+                "de": "Dienst zeigen",
+                "zh-Hans": "显示科室",
+                "zh-Hant": "顯示科別"
+              }
+            },
+            "type": "boolean"
+          },
+          "showNotes": {
+            "title": "Show notes",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show notes",
+                "es": "Mostrar notas",
+                "de": "Notizen zeigen",
+                "zh-Hans": "显示备注",
+                "zh-Hant": "顯示備註"
+              }
+            },
+            "type": "boolean"
+          },
+          "showNames": {
+            "title": "Show names",
+            "description": "Health data: only where the waiting room’s rules allow it. Off, a name sent with a call is never shown.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Show names",
+                "es": "Mostrar nombres",
+                "de": "Namen zeigen",
+                "zh-Hans": "显示姓名",
+                "zh-Hant": "顯示姓名"
+              },
+              "help": {
+                "en": "Health data: only where the waiting room’s rules allow it. Off, a name sent with a call is never shown.",
+                "es": "Datos de salud: solo donde las normas de la sala de espera lo permitan. Apagado, un nombre que venga con una llamada nunca se muestra.",
+                "de": "Gesundheitsdaten: nur wo die Regeln des Wartezimmers es erlauben. Aus: Ein mitgeschickter Name wird nie gezeigt.",
+                "zh-Hans": "健康数据：仅在候诊室规定允许时开启。关闭时，随叫号发送的姓名永远不会显示。",
+                "zh-Hant": "健康資料：僅在候診室規定允許時開啟。關閉時，隨叫號傳送的姓名永遠不會顯示。"
+              }
+            },
+            "type": "boolean"
+          },
+          "maskIds": {
+            "title": "Hide most of the identifier",
+            "description": "For codes that say more than a ticket: 12345678Z → •••••678Z.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Hide most of the identifier",
+                "es": "Ocultar casi todo el identificador",
+                "de": "Kennung größtenteils verbergen",
+                "zh-Hans": "隐藏大部分号码",
+                "zh-Hant": "隱藏大部分號碼"
+              },
+              "help": {
+                "en": "For codes that say more than a ticket: 12345678Z → •••••678Z.",
+                "es": "Para códigos que dicen más que un turno: 12345678Z → •••••678Z.",
+                "de": "Für Codes, die mehr verraten als eine Nummer: 12345678Z → •••••678Z.",
+                "zh-Hans": "适用于比排队号透露更多信息的编码：12345678Z → •••••678Z。",
+                "zh-Hant": "適用於比排隊號透露更多資訊的編碼：12345678Z → •••••678Z。"
+              }
+            },
+            "type": "boolean"
+          },
+          "idChars": {
+            "title": "Characters left visible",
+            "default": 3,
+            "x-ui": {
+              "label": {
+                "en": "Characters left visible",
+                "es": "Caracteres que quedan a la vista",
+                "de": "Sichtbare Zeichen",
+                "zh-Hans": "保留可见的字符数",
+                "zh-Hant": "保留可見的字元數"
+              },
+              "advanced": true
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "secondLanguage": {
+            "title": "Second language",
+            "description": "The fixed words (Now calling, Please go to…) also in this one. Destinations stay as sent.",
+            "default": "none",
+            "x-ui": {
+              "label": {
+                "en": "Second language",
+                "es": "Segundo idioma",
+                "de": "Zweite Sprache",
+                "zh-Hans": "第二语言",
+                "zh-Hant": "第二語言"
+              },
+              "help": {
+                "en": "The fixed words (Now calling, Please go to…) also in this one. Destinations stay as sent.",
+                "es": "Las palabras fijas (Llamando, Pase a…) también en este. Los destinos, como llegan.",
+                "de": "Die festen Wörter (Aufruf, Bitte zu …) auch in dieser. Ziele bleiben, wie gesendet.",
+                "zh-Hans": "固定用语（正在叫号、请前往……）同时以此语言显示。去向按发送内容显示。",
+                "zh-Hant": "固定用語（正在叫號、請前往……）同時以此語言顯示。去向按傳送內容顯示。"
+              },
+              "labels": {
+                "none": {
+                  "en": "None",
+                  "es": "Ninguno",
+                  "de": "Keine",
+                  "zh-Hans": "无",
+                  "zh-Hant": "無"
+                },
+                "en": "English",
+                "es": "Español",
+                "de": "Deutsch",
+                "zh-Hant": "繁體中文",
+                "zh-Hans": "简体中文"
+              }
+            },
+            "type": "string",
+            "enum": [
+              "none",
+              "en",
+              "es",
+              "de",
+              "zh-Hant",
+              "zh-Hans"
+            ]
+          },
+          "alertOnCall": {
+            "title": "Each new call full screen",
+            "description": "As one of Kiosko’s alerts, over everything on the screen while it stands out. Screens decide which alerts they let through.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Each new call full screen",
+                "es": "Cada llamada nueva a pantalla completa",
+                "de": "Jeder neue Aufruf im Vollbild",
+                "zh-Hans": "每个新叫号全屏显示",
+                "zh-Hant": "每個新叫號全螢幕顯示"
+              },
+              "help": {
+                "en": "As one of Kiosko’s alerts, over everything on the screen while it stands out. Screens decide which alerts they let through.",
+                "es": "Como una alerta de Kiosko, por encima de todo mientras destaca. Cada pantalla decide qué alertas deja pasar.",
+                "de": "Als Kiosko-Alarm über allem, solange er hervorgehoben ist. Jeder Bildschirm entscheidet, welche Alarme er durchlässt.",
+                "zh-Hans": "作为 Kiosko 的警报，在突出显示期间覆盖屏幕上的所有内容。每个屏幕自行决定允许哪些警报。",
+                "zh-Hant": "作為 Kiosko 的警報，在突出顯示期間覆蓋螢幕上的所有內容。每個螢幕自行決定允許哪些警報。"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/now.png",
+      "animated": true,
+      "urgent": true
+    },
+    {
+      "type": "waiting-room/recent",
+      "name": {
+        "en": "Recent calls",
+        "es": "Últimas llamadas",
+        "de": "Letzte Aufrufe",
+        "zh-Hans": "最近叫号",
+        "zh-Hant": "最近叫號"
+      },
+      "description": {
+        "en": "The last calls, one a row: the ticket or code, where to go and when, the newest marked. A screen can show only its corridor’s destinations or one service.",
+        "es": "Las últimas llamadas, una por fila: el turno o el código, adónde ir y cuándo, con la más reciente marcada. Una pantalla puede mostrar solo los destinos de su pasillo o un servicio.",
+        "de": "Die letzten Aufrufe, einer pro Zeile: Nummer oder Code, wohin und wann, der neueste markiert. Ein Bildschirm kann nur die Ziele seines Gangs oder einen Dienst zeigen.",
+        "zh-Hans": "最近的叫号，每行一个：号码或编码、去向和时间，最新的一个有标记。屏幕可以只显示所在走廊的去向或某个科室。",
+        "zh-Hant": "最近的叫號，每行一個：號碼或編碼、去向和時間，最新的一個有標記。螢幕可以只顯示所在走廊的去向或某個科別。"
+      },
+      "icon": "list-ordered",
+      "category": "info",
+      "tags": [
+        "waiting room",
+        "queue",
+        "ticket",
+        "call",
+        "clinic",
+        "reception"
+      ],
+      "size": {
+        "min": {
+          "w": 200,
+          "h": 90
+        },
+        "preferred": {
+          "w": 600,
+          "h": 440
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "core/push",
+        "waiting-room/mqtt",
+        "waiting-room/queue"
+      ],
+      "options": {
+        "default": {
+          "pushName": "waiting-room",
+          "zones": [],
+          "services": [],
+          "maxAgeMs": 1800000,
+          "highlightMs": 20000,
+          "showService": true,
+          "showNotes": true,
+          "showNames": false,
+          "maskIds": false,
+          "idChars": 3,
+          "secondLanguage": "none",
+          "rows": 0,
+          "layout": "auto",
+          "hideLatest": false
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "pushName": {
+            "title": "Push name",
+            "description": "Made in Settings → Push. Calls are sent to POST /api/push/<name> on this computer; MQTT and a queue list, in Settings → Data sources, also work from other machines.",
+            "default": "waiting-room",
+            "x-ui": {
+              "label": {
+                "en": "Push name",
+                "es": "Nombre de push",
+                "de": "Push-Name",
+                "zh-Hans": "推送名称",
+                "zh-Hant": "推送名稱"
+              },
+              "help": {
+                "en": "Made in Settings → Push. Calls are sent to POST /api/push/<name> on this computer; MQTT and a queue list, in Settings → Data sources, also work from other machines.",
+                "es": "Se crea en Ajustes → Push. Las llamadas se envían a POST /api/push/<nombre> en este ordenador; MQTT y una lista de turnos, en Ajustes → Fuentes de datos, sirven también desde otros equipos.",
+                "de": "Wird unter Einstellungen → Push angelegt. Aufrufe gehen an POST /api/push/<name> auf diesem Rechner; MQTT und eine Aufrufliste unter Einstellungen → Datenquellen gehen auch von anderen Rechnern.",
+                "zh-Hans": "在 设置 → 推送 中创建。叫号发送到本机的 POST /api/push/<名称>；在 设置 → 数据源 中设置的 MQTT 和叫号列表也可从其他设备使用。",
+                "zh-Hant": "在 設定 → 推送 中建立。叫號傳送到本機的 POST /api/push/<名稱>；在 設定 → 資料來源 中設定的 MQTT 和叫號列表也可從其他裝置使用。"
+              },
+              "choices": {
+                "source": "core/push",
+                "list": "names"
+              }
+            },
+            "type": "string"
+          },
+          "zones": {
+            "title": "Destinations",
+            "description": "Only calls to these, for a screen by one corridor: Room*, Desk 1, !Bay*. Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Destinations",
+                "es": "Destinos",
+                "de": "Ziele",
+                "zh-Hans": "去向",
+                "zh-Hant": "去向"
+              },
+              "help": {
+                "en": "Only calls to these, for a screen by one corridor: Room*, Desk 1, !Bay*. Empty: all.",
+                "es": "Solo las llamadas a estos, para una pantalla de un pasillo: Consulta*, Ventanilla 1, !Box*. Vacío: todas.",
+                "de": "Nur Aufrufe dorthin, für einen Bildschirm in einem Gang: Sprechzimmer*, Schalter 1, !Kabine*. Leer: alle.",
+                "zh-Hans": "只显示前往这些地方的叫号，用于某条走廊的屏幕：*诊室、1号窗口、!*治疗位。留空：全部。",
+                "zh-Hant": "只顯示前往這些地方的叫號，用於某條走廊的螢幕：*診間、1號窗口、!*治療位。留空：全部。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "services": {
+            "title": "Services",
+            "description": "Only calls of these services (Radiology, Lab*). Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Services",
+                "es": "Servicios",
+                "de": "Dienste",
+                "zh-Hans": "科室",
+                "zh-Hant": "科別"
+              },
+              "help": {
+                "en": "Only calls of these services (Radiology, Lab*). Empty: all.",
+                "es": "Solo las llamadas de estos servicios (Radiología, Análisis*). Vacío: todas.",
+                "de": "Nur Aufrufe dieser Dienste (Radiologie, Labor*). Leer: alle.",
+                "zh-Hans": "只显示这些科室的叫号（放射科、检验*）。留空：全部。",
+                "zh-Hant": "只顯示這些科別的叫號（放射科、檢驗*）。留空：全部。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "maxAgeMs": {
+            "title": "A call stays for",
+            "description": "Then it leaves the screen. A call can say its own (ttlMs).",
+            "default": 1800000,
+            "x-ui": {
+              "label": {
+                "en": "A call stays for",
+                "es": "Una llamada se queda",
+                "de": "Ein Aufruf bleibt",
+                "zh-Hans": "叫号保留",
+                "zh-Hant": "叫號保留"
+              },
+              "help": {
+                "en": "Then it leaves the screen. A call can say its own (ttlMs).",
+                "es": "Después sale de la pantalla. Una llamada puede traer la suya (ttlMs).",
+                "de": "Danach verschwindet er. Ein Aufruf kann seine eigene Dauer mitbringen (ttlMs).",
+                "zh-Hans": "之后从屏幕上消失。叫号可自带时长（ttlMs）。",
+                "zh-Hant": "之後從螢幕上消失。叫號可自帶時長（ttlMs）。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "highlightMs": {
+            "title": "A new call stands out for",
+            "description": "Framed and lit, after a short, calm pulse (no sound: screens have none).",
+            "default": 20000,
+            "x-ui": {
+              "label": {
+                "en": "A new call stands out for",
+                "es": "Una llamada nueva destaca durante",
+                "de": "Ein neuer Aufruf hebt sich ab für",
+                "zh-Hans": "新叫号突出显示",
+                "zh-Hant": "新叫號突出顯示"
+              },
+              "help": {
+                "en": "Framed and lit, after a short, calm pulse (no sound: screens have none).",
+                "es": "Enmarcada e iluminada, tras un pulso corto y suave (sin sonido: las pantallas no tienen).",
+                "de": "Gerahmt und hervorgehoben, nach einem kurzen, ruhigen Pulsieren (ohne Ton: Bildschirme haben keinen).",
+                "zh-Hans": "短暂柔和地闪动后，以边框和底色突出（无声音：屏幕没有声音）。",
+                "zh-Hant": "短暫柔和地閃動後，以邊框和底色突出（無聲音：螢幕沒有聲音）。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "showService": {
+            "title": "Show the service",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show the service",
+                "es": "Mostrar el servicio",
+                "de": "Dienst zeigen",
+                "zh-Hans": "显示科室",
+                "zh-Hant": "顯示科別"
+              }
+            },
+            "type": "boolean"
+          },
+          "showNotes": {
+            "title": "Show notes",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show notes",
+                "es": "Mostrar notas",
+                "de": "Notizen zeigen",
+                "zh-Hans": "显示备注",
+                "zh-Hant": "顯示備註"
+              }
+            },
+            "type": "boolean"
+          },
+          "showNames": {
+            "title": "Show names",
+            "description": "Health data: only where the waiting room’s rules allow it. Off, a name sent with a call is never shown.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Show names",
+                "es": "Mostrar nombres",
+                "de": "Namen zeigen",
+                "zh-Hans": "显示姓名",
+                "zh-Hant": "顯示姓名"
+              },
+              "help": {
+                "en": "Health data: only where the waiting room’s rules allow it. Off, a name sent with a call is never shown.",
+                "es": "Datos de salud: solo donde las normas de la sala de espera lo permitan. Apagado, un nombre que venga con una llamada nunca se muestra.",
+                "de": "Gesundheitsdaten: nur wo die Regeln des Wartezimmers es erlauben. Aus: Ein mitgeschickter Name wird nie gezeigt.",
+                "zh-Hans": "健康数据：仅在候诊室规定允许时开启。关闭时，随叫号发送的姓名永远不会显示。",
+                "zh-Hant": "健康資料：僅在候診室規定允許時開啟。關閉時，隨叫號傳送的姓名永遠不會顯示。"
+              }
+            },
+            "type": "boolean"
+          },
+          "maskIds": {
+            "title": "Hide most of the identifier",
+            "description": "For codes that say more than a ticket: 12345678Z → •••••678Z.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Hide most of the identifier",
+                "es": "Ocultar casi todo el identificador",
+                "de": "Kennung größtenteils verbergen",
+                "zh-Hans": "隐藏大部分号码",
+                "zh-Hant": "隱藏大部分號碼"
+              },
+              "help": {
+                "en": "For codes that say more than a ticket: 12345678Z → •••••678Z.",
+                "es": "Para códigos que dicen más que un turno: 12345678Z → •••••678Z.",
+                "de": "Für Codes, die mehr verraten als eine Nummer: 12345678Z → •••••678Z.",
+                "zh-Hans": "适用于比排队号透露更多信息的编码：12345678Z → •••••678Z。",
+                "zh-Hant": "適用於比排隊號透露更多資訊的編碼：12345678Z → •••••678Z。"
+              }
+            },
+            "type": "boolean"
+          },
+          "idChars": {
+            "title": "Characters left visible",
+            "default": 3,
+            "x-ui": {
+              "label": {
+                "en": "Characters left visible",
+                "es": "Caracteres que quedan a la vista",
+                "de": "Sichtbare Zeichen",
+                "zh-Hans": "保留可见的字符数",
+                "zh-Hant": "保留可見的字元數"
+              },
+              "advanced": true
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "secondLanguage": {
+            "title": "Second language",
+            "description": "The fixed words (Now calling, Please go to…) also in this one. Destinations stay as sent.",
+            "default": "none",
+            "x-ui": {
+              "label": {
+                "en": "Second language",
+                "es": "Segundo idioma",
+                "de": "Zweite Sprache",
+                "zh-Hans": "第二语言",
+                "zh-Hant": "第二語言"
+              },
+              "help": {
+                "en": "The fixed words (Now calling, Please go to…) also in this one. Destinations stay as sent.",
+                "es": "Las palabras fijas (Llamando, Pase a…) también en este. Los destinos, como llegan.",
+                "de": "Die festen Wörter (Aufruf, Bitte zu …) auch in dieser. Ziele bleiben, wie gesendet.",
+                "zh-Hans": "固定用语（正在叫号、请前往……）同时以此语言显示。去向按发送内容显示。",
+                "zh-Hant": "固定用語（正在叫號、請前往……）同時以此語言顯示。去向按傳送內容顯示。"
+              },
+              "labels": {
+                "none": {
+                  "en": "None",
+                  "es": "Ninguno",
+                  "de": "Keine",
+                  "zh-Hans": "无",
+                  "zh-Hant": "無"
+                },
+                "en": "English",
+                "es": "Español",
+                "de": "Deutsch",
+                "zh-Hant": "繁體中文",
+                "zh-Hans": "简体中文"
+              }
+            },
+            "type": "string",
+            "enum": [
+              "none",
+              "en",
+              "es",
+              "de",
+              "zh-Hant",
+              "zh-Hans"
+            ]
+          },
+          "rows": {
+            "title": "Rows",
+            "description": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Rows",
+                "es": "Filas",
+                "de": "Zeilen",
+                "zh-Hant": "列數",
+                "zh-Hans": "行数"
+              },
+              "help": {
+                "en": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+                "es": "0 = las que quepan. Con un número se ven esas, en filas de un tamaño legible (menos si la tesela no da para ellas); el resto se cuenta en «+N más».",
+                "de": "0 = so viele, wie passen. Eine Zahl zeigt so viele, in Zeilen lesbarer Größe (weniger, wenn die Kachel dafür zu klein ist); der Rest wird als „+N weitere“ gezählt.",
+                "zh-Hant": "0 = 盡量放滿。填數字則顯示該數量，並以易讀的大小排列（方格太小時會減少）；其餘的計入「還有 N 個」。",
+                "zh-Hans": "0 = 尽量放满。填数字则显示该数量，并以易读的大小排列（格子太小时会减少）；其余的计入“还有 N 个”。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "layout": {
+            "title": "Row layout",
+            "description": "Automatic: the widget picks by the tile's shape.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Row layout",
+                "es": "Formato de fila",
+                "de": "Zeilenlayout",
+                "zh-Hant": "列版面",
+                "zh-Hans": "行布局"
+              },
+              "help": {
+                "en": "Automatic: the widget picks by the tile's shape.",
+                "es": "Automático: el widget elige según la forma de la tesela.",
+                "de": "Automatisch: Das Widget wählt nach der Form der Kachel.",
+                "zh-Hant": "自動：小工具依方格形狀選擇。",
+                "zh-Hans": "自动：小组件根据格子形状选择。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hant": "自動",
+                  "zh-Hans": "自动"
+                },
+                "one-line": {
+                  "en": "One line",
+                  "es": "Una línea",
+                  "de": "Eine Zeile",
+                  "zh-Hant": "單行",
+                  "zh-Hans": "单行"
+                },
+                "detailed": {
+                  "en": "Detailed",
+                  "es": "Detallado",
+                  "de": "Ausführlich",
+                  "zh-Hant": "詳細",
+                  "zh-Hans": "详细"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "one-line",
+              "detailed"
+            ]
+          },
+          "hideLatest": {
+            "title": "Leave out the latest call",
+            "description": "When a Now calling tile beside it already shows it.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Leave out the latest call",
+                "es": "Dejar fuera la última llamada",
+                "de": "Letzten Aufruf auslassen",
+                "zh-Hans": "不列出最新叫号",
+                "zh-Hant": "不列出最新叫號"
+              },
+              "help": {
+                "en": "When a Now calling tile beside it already shows it.",
+                "es": "Cuando ya la muestra un «Llamada actual» al lado.",
+                "de": "Wenn eine Kachel «Aktueller Aufruf» daneben ihn schon zeigt.",
+                "zh-Hans": "当旁边的「当前叫号」已经显示时。",
+                "zh-Hant": "當旁邊的「目前叫號」已經顯示時。"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/recent.png",
+      "animated": false,
+      "urgent": false
+    }
+  ],
+  "sources": [
+    {
+      "type": "waiting-room/mqtt",
+      "name": {
+        "en": "Calls by MQTT",
+        "es": "Llamadas por MQTT",
+        "de": "Aufrufe per MQTT",
+        "zh-Hans": "通过 MQTT 叫号",
+        "zh-Hant": "透過 MQTT 叫號"
+      },
+      "description": {
+        "en": "Calls published as JSON to an MQTT topic, by a queue system, Node-RED or Home Assistant on any machine of the network.",
+        "es": "Llamadas publicadas en JSON en un tema MQTT, desde un sistema de turnos, Node-RED o Home Assistant en cualquier equipo de la red.",
+        "de": "Aufrufe als JSON in einem MQTT-Topic, von einem Aufrufsystem, Node-RED oder Home Assistant auf einem beliebigen Rechner im Netz.",
+        "zh-Hans": "由叫号系统、Node-RED 或 Home Assistant 在网络中任何设备上以 JSON 发布到 MQTT 主题的叫号。",
+        "zh-Hant": "由叫號系統、Node-RED 或 Home Assistant 在網路中任何裝置上以 JSON 發布到 MQTT 主題的叫號。"
+      },
+      "polled": false,
+      "profiles": true,
+      "options": {
+        "default": {
+          "url": "",
+          "topic": "waiting-room/calls",
+          "username": "",
+          "password": "",
+          "insecureTls": false
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "url": {
+            "title": "Broker",
+            "description": "mqtt://host:1883, or mqtts://host:8883 for TLS. Empty: no MQTT.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Broker",
+                "es": "Bróker",
+                "de": "Broker",
+                "zh-Hans": "代理服务器",
+                "zh-Hant": "代理伺服器"
+              },
+              "help": {
+                "en": "mqtt://host:1883, or mqtts://host:8883 for TLS. Empty: no MQTT.",
+                "es": "mqtt://equipo:1883, o mqtts://equipo:8883 con TLS. Vacío: sin MQTT.",
+                "de": "mqtt://host:1883 oder mqtts://host:8883 für TLS. Leer: kein MQTT.",
+                "zh-Hans": "mqtt://主机:1883，或使用 TLS 的 mqtts://主机:8883。留空表示不用 MQTT。",
+                "zh-Hant": "mqtt://主機:1883，或使用 TLS 的 mqtts://主機:8883。留空表示不用 MQTT。"
+              },
+              "placeholder": "mqtt://192.168.1.10:1883",
+              "format": "url"
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "topic": {
+            "title": "Topic",
+            "description": "Where calls are published, as JSON. + and # wildcards work (clinic/+/calls).",
+            "default": "waiting-room/calls",
+            "x-ui": {
+              "label": {
+                "en": "Topic",
+                "es": "Tema",
+                "de": "Topic",
+                "zh-Hans": "主题",
+                "zh-Hant": "主題"
+              },
+              "help": {
+                "en": "Where calls are published, as JSON. + and # wildcards work (clinic/+/calls).",
+                "es": "Dónde se publican las llamadas, en JSON. Valen los comodines + y # (clinica/+/llamadas).",
+                "de": "Wo Aufrufe als JSON veröffentlicht werden. Platzhalter + und # gehen (praxis/+/aufrufe).",
+                "zh-Hans": "叫号以 JSON 发布的位置。可使用 + 和 # 通配符（clinic/+/calls）。",
+                "zh-Hant": "叫號以 JSON 發布的位置。可使用 + 和 # 萬用字元（clinic/+/calls）。"
+              }
+            },
+            "type": "string"
+          },
+          "username": {
+            "title": "User",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "User",
+                "es": "Usuario",
+                "de": "Benutzer",
+                "zh-Hans": "用户名",
+                "zh-Hant": "使用者名稱"
+              }
+            },
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "description": "Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Password",
+                "es": "Contraseña",
+                "de": "Passwort",
+                "zh-Hans": "密码",
+                "zh-Hant": "密碼"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "insecureTls": {
+            "title": "Accept a self-signed certificate",
+            "description": "With mqtts only, for a broker on your own network whose certificate no one signed.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Accept a self-signed certificate",
+                "es": "Aceptar un certificado autofirmado",
+                "de": "Selbstsigniertes Zertifikat akzeptieren",
+                "zh-Hans": "接受自签名证书",
+                "zh-Hant": "接受自簽憑證"
+              },
+              "help": {
+                "en": "With mqtts only, for a broker on your own network whose certificate no one signed.",
+                "es": "Solo con mqtts, para un bróker de tu red cuyo certificado no firmó nadie.",
+                "de": "Nur mit mqtts, für einen Broker im eigenen Netz, dessen Zertifikat niemand signiert hat.",
+                "zh-Hans": "仅限 mqtts，用于本地网络中证书未经签发的代理服务器。",
+                "zh-Hant": "僅限 mqtts，用於本地網路中憑證未經簽發的代理伺服器。"
+              },
+              "advanced": true
+            },
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "type": "waiting-room/queue",
+      "name": {
+        "en": "Calls from a queue system",
+        "es": "Llamadas de un sistema de turnos",
+        "de": "Aufrufe aus einem Aufrufsystem",
+        "zh-Hans": "叫号系统的叫号",
+        "zh-Hant": "叫號系統的叫號"
+      },
+      "description": {
+        "en": "The calls a queue system lists as JSON at an address on your network, asked every few seconds.",
+        "es": "Las llamadas que un sistema de turnos lista en JSON en una dirección de tu red, preguntadas cada pocos segundos.",
+        "de": "Die Aufrufe, die ein Aufrufsystem als JSON unter einer Adresse im Netz auflistet, alle paar Sekunden abgefragt.",
+        "zh-Hans": "叫号系统在网络中某个地址以 JSON 列出的叫号，每隔几秒读取一次。",
+        "zh-Hant": "叫號系統在網路中某個網址以 JSON 列出的叫號，每隔幾秒讀取一次。"
+      },
+      "polled": true,
+      "intervalMs": 5000,
+      "profiles": true,
+      "options": {
+        "default": {
+          "url": "",
+          "token": "",
+          "list": "calls",
+          "idField": "id",
+          "toField": "to",
+          "serviceField": "service",
+          "noteField": "note",
+          "timeField": "at"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "url": {
+            "title": "Address of the list",
+            "description": "Where your queue system says, as JSON, which calls stand now. Empty: not used.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Address of the list",
+                "es": "Dirección de la lista",
+                "de": "Adresse der Liste",
+                "zh-Hans": "列表地址",
+                "zh-Hant": "列表網址"
+              },
+              "help": {
+                "en": "Where your queue system says, as JSON, which calls stand now. Empty: not used.",
+                "es": "Donde tu sistema de turnos dice, en JSON, qué llamadas hay ahora. Vacío: no se usa.",
+                "de": "Wo dein Aufrufsystem als JSON sagt, welche Aufrufe gerade gelten. Leer: nicht genutzt.",
+                "zh-Hans": "叫号系统以 JSON 提供当前叫号的地址。留空表示不用。",
+                "zh-Hant": "叫號系統以 JSON 提供目前叫號的網址。留空表示不用。"
+              },
+              "placeholder": "http://192.168.1.20/api/calls",
+              "format": "url"
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "token": {
+            "title": "Token",
+            "description": "Sent as Authorization: Bearer, if the list asks for one. Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Token",
+                "es": "Token",
+                "de": "Token",
+                "zh-Hans": "令牌",
+                "zh-Hant": "權杖"
+              },
+              "help": {
+                "en": "Sent as Authorization: Bearer, if the list asks for one.",
+                "es": "Se envía como Authorization: Bearer, si la lista lo pide.",
+                "de": "Wird als Authorization: Bearer gesendet, falls die Liste eines verlangt.",
+                "zh-Hans": "如列表需要，以 Authorization: Bearer 发送。",
+                "zh-Hant": "如列表需要，以 Authorization: Bearer 傳送。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "list": {
+            "title": "Path to the list",
+            "description": "In the answer: calls, $.data.calls… Empty: the answer is the list.",
+            "default": "calls",
+            "x-ui": {
+              "label": {
+                "en": "Path to the list",
+                "es": "Ruta de la lista",
+                "de": "Pfad zur Liste",
+                "zh-Hans": "列表路径",
+                "zh-Hant": "列表路徑"
+              },
+              "help": {
+                "en": "In the answer: calls, $.data.calls… Empty: the answer is the list.",
+                "es": "En la respuesta: calls, $.data.calls… Vacío: la respuesta es la lista.",
+                "de": "In der Antwort: calls, $.data.calls … Leer: die Antwort ist die Liste.",
+                "zh-Hans": "在回应中：calls、$.data.calls…… 留空表示回应本身就是列表。",
+                "zh-Hant": "在回應中：calls、$.data.calls…… 留空表示回應本身就是列表。"
+              }
+            },
+            "type": "string"
+          },
+          "idField": {
+            "title": "Identifier field",
+            "default": "id",
+            "x-ui": {
+              "label": {
+                "en": "Identifier field",
+                "es": "Campo del identificador",
+                "de": "Feld der Kennung",
+                "zh-Hans": "号码字段",
+                "zh-Hant": "號碼欄位"
+              }
+            },
+            "type": "string"
+          },
+          "toField": {
+            "title": "Destination field",
+            "default": "to",
+            "x-ui": {
+              "label": {
+                "en": "Destination field",
+                "es": "Campo del destino",
+                "de": "Feld des Ziels",
+                "zh-Hans": "去向字段",
+                "zh-Hant": "去向欄位"
+              }
+            },
+            "type": "string"
+          },
+          "serviceField": {
+            "title": "Service field",
+            "default": "service",
+            "x-ui": {
+              "label": {
+                "en": "Service field",
+                "es": "Campo del servicio",
+                "de": "Feld des Dienstes",
+                "zh-Hans": "科室字段",
+                "zh-Hant": "科別欄位"
+              },
+              "advanced": true
+            },
+            "type": "string"
+          },
+          "noteField": {
+            "title": "Note field",
+            "default": "note",
+            "x-ui": {
+              "label": {
+                "en": "Note field",
+                "es": "Campo de la nota",
+                "de": "Feld der Notiz",
+                "zh-Hans": "备注字段",
+                "zh-Hant": "備註欄位"
+              },
+              "advanced": true
+            },
+            "type": "string"
+          },
+          "timeField": {
+            "title": "Time field",
+            "description": "When it was called: epoch ms or s, or ISO. Missing: when Kiosko first saw it.",
+            "default": "at",
+            "x-ui": {
+              "label": {
+                "en": "Time field",
+                "es": "Campo de la hora",
+                "de": "Feld der Zeit",
+                "zh-Hans": "时间字段",
+                "zh-Hant": "時間欄位"
+              },
+              "help": {
+                "en": "When it was called: epoch ms or s, or ISO. Missing: when Kiosko first saw it.",
+                "es": "Cuándo se llamó: época en ms o s, o ISO. Si falta: cuando Kiosko la vio por primera vez.",
+                "de": "Wann aufgerufen: Epoche in ms oder s, oder ISO. Fehlt sie: als Kiosko ihn zuerst sah.",
+                "zh-Hans": "叫号时间：毫秒或秒级时间戳，或 ISO 格式。缺少时：Kiosko 第一次看到的时间。",
+                "zh-Hant": "叫號時間：毫秒或秒級時間戳記，或 ISO 格式。缺少時：Kiosko 第一次看到的時間。"
+              },
+              "advanced": true
+            },
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "interludes": [],
+  "templates": [
+    {
+      "id": "waiting-room",
+      "name": {
+        "en": "Waiting room",
+        "es": "Sala de espera",
+        "de": "Wartezimmer",
+        "zh-Hans": "候诊室",
+        "zh-Hant": "候診室"
+      },
+      "icon": "armchair",
+      "widgets": [
+        "waiting-room/now",
+        "waiting-room/recent"
+      ],
+      "layouts": [
+        "wide",
+        "square",
+        "tall"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-waiting-room/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-waiting-room#readme"
+  },
+  "resources": {
+    "memoryMb": 20,
+    "cpu": "low"
+  }
+}

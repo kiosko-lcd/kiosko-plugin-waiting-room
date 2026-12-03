@@ -1,0 +1,12 @@
+kiosko-plugin-waiting-room
+Copyright (c) Loksly. MIT licence (see LICENSE).
+
+It reads calls from Kiosko's own push API, an MQTT broker and a queue
+system's JSON list that the user sets up; it contains no code of theirs.
+The MQTT client (src/mqtt.ts) is its own, of MQTT 3.1.1 as the OASIS
+standard describes it, taken from kiosko-plugin-3d-printer (same author,
+MIT).
+
+The end-to-end check (scripts/e2e) runs Aedes (https://github.com/moscajs/aedes,
+MIT) in a container as the broker; it is not part of the plugin. The
+sample calls are made up: ticket numbers and rooms of no real centre.
