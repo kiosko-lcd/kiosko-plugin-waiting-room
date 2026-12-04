@@ -69,7 +69,7 @@ The identifier and the destination are **never cut**: they shrink, or the destin
 
 ### Recent calls — `waiting-room/recent`
 
-The last calls, one a row: the ticket or code, where to go and when, the newest marked. The same filters, so a screen can show only its corridor's destinations or one service. **Leave out the latest call** (`hideLatest`) when a Now calling tile beside it already shows it, as the *Waiting room* page does.
+The last calls, one a row: the ticket or code, where to go and when, every row at the same size, the newest marked. The same filters, so a screen can show only its corridor's destinations or one service. **Leave out the latest call** (`hideLatest`) when a Now calling tile beside it already shows it, as the *Waiting room* page does: then no row is marked, since the first one is an earlier call. **Show the heading** (`showHeading`) puts *Recent calls* over the list, in the second language too if one is set. The *Waiting room* page has both on, with five rows.
 
 ![Recent calls](docs/recent.png) ![Beside a Now calling tile](docs/recent-bar.png) ![Small](docs/recent-small.png)
 

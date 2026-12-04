@@ -167,3 +167,72 @@ test('calls from MQTT and from a queue list join the pushes on one board', () =>
   assert.deepEqual(['Q-9', 'M-1', 'A-041'].map((id) => r.texts.indexOf(id) >= 0), [true, true, true]);
   assert.ok(r.texts.indexOf('Q-9') < r.texts.indexOf('M-1') && r.texts.indexOf('M-1') < r.texts.indexOf('A-041'), 'newest first');
 });
+
+/** Renders and also says the font size of every text drawn. */
+function sized(o: Parameters<typeof renderWidget>[1]) {
+  const sizes = new Map<string, number>();
+  const spying = {
+    ...recent,
+    render: (g, ctx) => {
+      const draw = ctx.kit.drawTracked;
+      const kit = { ...ctx.kit, drawTracked: (...a: Parameters<typeof draw>) => (sizes.set(a[1], a[4].size), draw(...a)) };
+      return recent.render(g, { ...ctx, kit });
+    },
+  } as typeof recent;
+  return { r: renderWidget(spying, o), sizes };
+}
+
+test('recent: every row at one size, even when one destination is long', () => {
+  for (const size of [{ w: 420, h: 300 }, { w: 640, h: 440 }, { w: 300, h: 420 }]) {
+    const { r, sizes } = sized({ size, now: NOW, sources: sources(LONG) });
+    const shown = LONG.filter(([, c]) => r.texts.includes(c.id as string));
+    assert.ok(shown.length >= 2, `${size.w}×${size.h}: ${r.texts.join(' | ')}`);
+    const of = (k: 'id' | 'to') => new Set(shown.map(([, c]) => sizes.get(c[k] as string)));
+    assert.equal(of('id').size, 1, `${size.w}×${size.h}: identifiers ${[...of('id')]}`);
+    assert.equal(of('to').size, 1, `${size.w}×${size.h}: destinations ${[...of('to')]}`);
+  }
+});
+
+test('recent: the newest row is marked, unless the latest call is left out', () => {
+  const src = sources([
+    [90, { id: 'A-040', to: 'Consulta 1' }],
+    [60, { id: 'A-041', to: 'Consulta 3' }],
+    [5, { id: 'A-042', to: 'Consulta 2' }],
+  ]);
+  // The mark is the only filled rectangle the list paints.
+  const markPixels = (options: Record<string, unknown>) => {
+    let n = 0;
+    const counting = {
+      ...recent,
+      render: (g, ctx) => {
+        const fills = new Proxy(g, {
+          get: (t, k) => (k === 'fillRect' ? (...a: Parameters<typeof g.fillRect>) => (n++, t.fillRect(...a)) : typeof t[k as keyof typeof t] === 'function' ? (t[k as keyof typeof t] as Function).bind(t) : t[k as keyof typeof t]),
+          set: (t, k, v) => Reflect.set(t, k, v),
+        });
+        return recent.render(fills, ctx);
+      },
+    } as typeof recent;
+    renderWidget(counting, { size: { w: 600, h: 300 }, now: NOW, sources: src, options });
+    return n;
+  };
+  assert.ok(markPixels({}) > 0, 'marked');
+  assert.equal(markPixels({ hideLatest: true }), 0, 'not marked: the first row is not the call now');
+});
+
+test('recent: a heading over the list when asked, in two languages if set', () => {
+  const src = sources(LONG);
+  const plain = renderWidget(recent, { size: { w: 600, h: 400 }, now: NOW, sources: src });
+  assert.ok(!plain.texts.some((t) => /RECENT CALLS/.test(t)));
+  const headed = renderWidget(recent, { size: { w: 600, h: 400 }, now: NOW, sources: src, options: { showHeading: true } });
+  assert.equal(headed.texts[0], 'RECENT CALLS');
+  assert.equal(headed.outside, 0);
+  const es = renderWidget(recent, { size: { w: 600, h: 400 }, locale: 'es', now: NOW, sources: src, options: { showHeading: true, secondLanguage: 'en' } });
+  assert.equal(es.texts[0], 'ÚLTIMAS LLAMADAS · RECENT CALLS');
+  const none = renderWidget(recent, { size: { w: 600, h: 400 }, now: NOW, sources: sources([]), options: { showHeading: true } });
+  assert.equal(none.texts[0], 'RECENT CALLS', 'the heading stays when there are no calls');
+  for (const size of SIZES) {
+    const r = renderWidget(recent, { size, now: NOW, sources: src, options: { showHeading: true } });
+    assert.equal(r.outside, 0, `${size.w}×${size.h}: painted outside its box`);
+    assert.ok(r.texts.includes('PED-2026-0042'), `${size.w}×${size.h}: the newest under the heading (${r.texts.join(' | ')})`);
+  }
+});

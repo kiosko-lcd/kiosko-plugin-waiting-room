@@ -25,12 +25,12 @@ test('secrets are secret and the options that reach out are marked', () => {
   assert.equal(fields['queue.url']!.risk, 'network');
 });
 
-test('the template uses the plugin’s own widgets, the list leaving out what the big one shows', () => {
+test('the template uses the plugin’s own widgets, the list leaving out what the big one shows, under a heading', () => {
   const [tpl] = plugin.templates ?? [];
   assert.equal(tpl?.id, 'waiting-room');
   for (const layout of [tpl!.wide, tpl!.square!, tpl!.tall!]) {
     assert.deepEqual(layout.map((tile) => (typeof tile.widgets[0] === 'string' ? tile.widgets[0] : tile.widgets[0]![0])), ['now', 'recent']);
-    assert.deepEqual(layout[1]!.widgets[0], ['recent', { hideLatest: true }]);
+    assert.deepEqual(layout[1]!.widgets[0], ['recent', { hideLatest: true, showHeading: true, rows: 5 }]);
     assert.ok(Math.abs(layout.reduce((s, t) => s + t.w * t.h, 0) - 1) < 1e-9, 'the page is filled');
   }
 });

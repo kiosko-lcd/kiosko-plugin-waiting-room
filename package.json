@@ -1,6 +1,6 @@
 {
   "name": "kiosko-plugin-waiting-room",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A call display for waiting rooms: the ticket or patient code called and where to go (a room, a desk, a box), huge and readable from across the room, with the last calls under it. Calls come from a queue system, a receptionist's script or Home Assistant through Kiosko's push API, an MQTT topic or a JSON URL. Identifiers only, never names unless you allow it; calls expire on their own.",
   "type": "module",
   "license": "MIT",

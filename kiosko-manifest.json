@@ -9,7 +9,7 @@
     "zh-Hans": "候诊室",
     "zh-Hant": "候診室"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": {
     "en": "A call display for waiting rooms: the ticket or patient code called and where to go (a room, a desk, a box), huge and readable from across the room, with the last calls under it. Calls come from a queue system, a receptionist’s script or Home Assistant, through Kiosko’s push API, an MQTT topic or a JSON list. Identifiers only, never names unless you allow it; calls leave the screen on their own. No sound: screens have none.",
     "es": "Un llamador para salas de espera: el turno o el código de paciente llamado y adónde ir (una consulta, una ventanilla, un box), enorme y legible desde el otro lado de la sala, con las últimas llamadas debajo. Las llamadas llegan de un sistema de turnos, un script de recepción o Home Assistant, por la API de push de Kiosko, un tema MQTT o una lista JSON. Solo identificadores, nunca nombres salvo que lo permitas; las llamadas se van solas de la pantalla. Sin sonido: las pantallas no tienen.",
@@ -499,6 +499,7 @@
           "secondLanguage": "none",
           "rows": 0,
           "layout": "auto",
+          "showHeading": false,
           "hideLatest": false
         },
         "x-ui": {},
@@ -846,6 +847,28 @@
               "one-line",
               "detailed"
             ]
+          },
+          "showHeading": {
+            "title": "Show the heading",
+            "description": "\"Recent calls\" over the list, in the second language too if one is set.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Show the heading",
+                "es": "Mostrar el encabezado",
+                "de": "Überschrift zeigen",
+                "zh-Hans": "显示标题",
+                "zh-Hant": "顯示標題"
+              },
+              "help": {
+                "en": "\"Recent calls\" over the list, in the second language too if one is set.",
+                "es": "«Últimas llamadas» encima de la lista, también en el segundo idioma si hay uno.",
+                "de": "„Letzte Aufrufe“ über der Liste, auch in der zweiten Sprache, wenn eine gewählt ist.",
+                "zh-Hans": "在列表上方显示「最近叫号」，如设置了第二语言也一并显示。",
+                "zh-Hant": "在清單上方顯示「最近叫號」，如設定了第二語言也一併顯示。"
+              }
+            },
+            "type": "boolean"
           },
           "hideLatest": {
             "title": "Leave out the latest call",

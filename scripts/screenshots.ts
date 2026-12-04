@@ -45,7 +45,7 @@ const shots: [string, string, number, number, Record<string, unknown>, Record<st
   ['now-waiting.png', 'now', 960, 440, empty],
   ['now-bilingual.png', 'now', 1280, 720, sources, { secondLanguage: locale.startsWith('en') ? 'es' : 'en' }],
   ['recent.png', 'recent', 600, 440, sources],
-  ['recent-bar.png', 'recent', 700, 440, sources, { hideLatest: true }],
+  ['recent-bar.png', 'recent', 700, 440, sources, { hideLatest: true, showHeading: true, rows: 5 }],
   ['recent-small.png', 'recent', 320, 240, sources],
 ];
 for (const [file, w, width, height, src, options] of shots) {
