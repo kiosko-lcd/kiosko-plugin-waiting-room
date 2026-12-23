@@ -236,3 +236,13 @@ test('recent: a heading over the list when asked, in two languages if set', () =
     assert.ok(r.texts.includes('PED-2026-0042'), `${size.w}×${size.h}: the newest under the heading (${r.texts.join(' | ')})`);
   }
 });
+
+test('recent: a long bar takes two columns, the times at the right of each; every call once', () => {
+  const calls = Array.from({ length: 6 }, (_, i): [number, Record<string, unknown>] => [300 - i * 30, { id: `A-10${i}`, to: `Room ${i}`, service: 'Radiology' }]);
+  for (const locale of LANGUAGES) {
+    const r = renderWidget(recent, { size: { w: 1880, h: 400 }, locale, now: NOW, sources: sources(calls) });
+    assert.equal(r.outside, 0, locale);
+    for (const [, c] of calls) assert.equal(r.texts.filter((t) => t === c.id).length, 1, `${locale}: ${r.texts.join(' | ')}`);
+    assert.equal(r.texts.filter((t) => t === 'Radiology').length, 6, 'the second line is the service alone');
+  }
+});
