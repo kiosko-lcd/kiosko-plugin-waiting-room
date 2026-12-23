@@ -9,7 +9,7 @@
     "zh-Hans": "候诊室",
     "zh-Hant": "候診室"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": {
     "en": "A call display for waiting rooms: the ticket or patient code called and where to go (a room, a desk, a box), huge and readable from across the room, with the last calls under it. Calls come from a queue system, a receptionist’s script or Home Assistant, through Kiosko’s push API, an MQTT topic or a JSON list. Identifiers only, never names unless you allow it; calls leave the screen on their own. No sound: screens have none.",
     "es": "Un llamador para salas de espera: el turno o el código de paciente llamado y adónde ir (una consulta, una ventanilla, un box), enorme y legible desde el otro lado de la sala, con las últimas llamadas debajo. Las llamadas llegan de un sistema de turnos, un script de recepción o Home Assistant, por la API de push de Kiosko, un tema MQTT o una lista JSON. Solo identificadores, nunca nombres salvo que lo permitas; las llamadas se van solas de la pantalla. Sin sonido: las pantallas no tienen.",

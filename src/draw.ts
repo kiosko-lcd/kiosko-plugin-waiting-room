@@ -5,7 +5,7 @@
  * sends a patient to the wrong door. What is cut when it must be: the
  * service, the note and the time, which are only help.
  */
-import { drawEmpty, drawMore, listLayout, type Graphics, type RenderContext } from '@kiosko/sdk';
+import { drawEmpty, drawMore, listLayout, type Box, type Graphics, type ListLayout, type ListPlan, type ListSpec, type RenderContext } from '@kiosko/sdk';
 import { isFresh, maskId, type Call } from './calls.ts';
 import { both, type Second } from './i18n.ts';
 import { GO_TO, NOT_SET_UP, NOW_CALLING, RECENT_CALLS, WAIT, nthCall } from './labels.ts';
@@ -170,7 +170,7 @@ export function paintNow(g: Graphics, ctx: Ctx, call: Call, look: Look): void {
   const inner = { x: box.x + pad, y: box.y + pad * 0.8, w: box.w - pad * 2, h: box.h - pad * 1.6 };
 
   // Header: "Now calling" (and in the second language), a dot while it is new, "2nd call" when it is one.
-  const hs = clamp(Math.round(Math.min(inner.h * 0.1, inner.w * 0.05)), 9, 40);
+  const hs = clamp(Math.round(Math.min(inner.h * 0.1, inner.w * 0.05)), 9, Math.max(40, inner.h * 0.06));
   const head = { size: hs, family: bold, tracking: hs * 0.06 };
   const label = both(NOW_CALLING, ctx.t, ctx.locale, look.secondLanguage);
   let hx = inner.x;
@@ -203,7 +203,7 @@ export function paintNow(g: Graphics, ctx: Ctx, call: Call, look: Look): void {
 
   // Footer: the service, the note, a name if allowed: help, cut if it must be.
   const detail = detailOf(call, look);
-  const fs = clamp(Math.round(hs * 1.05), 9, 28);
+  const fs = clamp(Math.round(hs * 1.05), 9, Math.max(28, inner.h * 0.04));
   const footH = detail ? fs * 1.6 : 0;
   const top = inner.y + hs * 1.75;
   const bodyH = Math.max(10, inner.y + inner.h - footH - top);
@@ -238,7 +238,7 @@ export function paintNow(g: Graphics, ctx: Ctx, call: Call, look: Look): void {
     const idH = bodyH * 0.46;
     const idSize = fitLine(g, kit, id, inner.w, { size: Math.round(idH * 0.86), family: bold });
     kit.drawTracked(g, id, cx, top + idH / 2 + idSize * 0.36, { size: idSize, family: bold, color: c.ink, align: 'center' });
-    const gs = clamp(Math.round(Math.min(bodyH * 0.075, inner.w * 0.06)), 9, 38);
+    const gs = clamp(Math.round(Math.min(bodyH * 0.075, inner.w * 0.06)), 9, Math.max(38, inner.h * 0.05));
     const goSize = { size: gs, family: theme.fonts.sans };
     const goY = top + idH + gs * 0.9;
     // The arrow and the words as one line, centred, inside the box.
@@ -303,6 +303,35 @@ export function paintWaiting(g: Graphics, ctx: Ctx, look: Look, setUp: { ok: boo
   }
 }
 
+/** One column of a list: its box, its rows and the first item in them. */
+export interface ListColumn {
+  box: Box;
+  plan: ListPlan;
+  from: number;
+}
+
+/**
+ * `listLayout` in one column or, in a tile much wider than tall, in two side
+ * by side if that makes the rows taller or shows more items. "+N more" goes
+ * under the second. A number of rows set by the user stays in one column.
+ */
+export function listColumns<L extends ListLayout>(box: Box, count: number, options: { rows?: number; layout?: string }, spec: ListSpec<L>): ListColumn[] {
+  const one = listLayout(box, count, options, spec);
+  const single = [{ box, plan: one, from: 0 }];
+  if (options.rows || box.w < 1000 || box.w < box.h * 2.5) return single;
+  const left = { ...box, w: box.w * 0.485 };
+  const plan = listLayout(left, Math.ceil(count / 2), options, spec);
+  const rest = count - plan.shown;
+  const shown = Math.min(rest, plan.shown);
+  if (shown < 1 || (plan.rowH <= one.rowH * 1.2 && plan.shown + shown <= one.shown)) return single;
+  const dx = box.w - left.w;
+  const right = { ...plan, rows: plan.rows.slice(0, shown).map((r) => ({ ...r, x: r.x + dx })), shown, hidden: rest - shown, more: plan.more && { ...plan.more, x: plan.more.x + dx } };
+  return [
+    { box: left, plan: { ...plan, hidden: 0, more: null }, from: 0 },
+    { box: { ...left, x: box.x + dx }, plan: right, from: plan.shown },
+  ];
+}
+
 /**
  * The recent calls, one a row: identifier, arrow, destination (never cut), and the time. Every
  * row at one size: the one a long destination needs, so no row looks smaller than the others.
@@ -326,10 +355,12 @@ export function paintRecent(g: Graphics, ctx: Ctx & { options: { rows?: number; 
     box = { ...box, y: box.y + used, h: Math.max(10, box.h - used) };
   }
   if (!calls.length) return drawEmpty(g, { ...ctx, box }, empty);
-  const plan = listLayout(box, calls.length, ctx.options, {
+  const columns = listColumns(box, calls.length, ctx.options, {
     sizes: { 'one-line': { min: 24, max: 64 }, detailed: { min: 44, max: 112 } },
     auto: (b, n) => (b.h / n >= 58 && b.w >= 260 ? 'detailed' : 'one-line'),
   });
+  const plan = columns[0]!.plan;
+  box = columns[0]!.box;
   const ts = plan.textSize;
   const bold = theme.fonts.sansBold;
   const sans = theme.fonts.sans;
@@ -337,7 +368,7 @@ export function paintRecent(g: Graphics, ctx: Ctx & { options: { rows?: number; 
   const markW = Math.max(3, Math.round(ts * 0.18));
   // Room for the mark on the left only if there is one: without it, the rows line up with the heading.
   const x0 = box.x + (markNewest ? markW + Math.round(ts * 0.45) : 0);
-  const rows = calls.slice(0, plan.rows.length);
+  const rows = calls.slice(0, columns.reduce((n, col) => n + col.plan.shown, 0));
   const shownIds = rows.map((cl) => idShown(cl, look));
   const idW = Math.min(box.w * 0.4, Math.max(...shownIds.map((id) => kit.measureTracked(g, id, { size: ts, family: bold }))));
   const detailed = plan.layout === 'detailed';
@@ -345,6 +376,16 @@ export function paintRecent(g: Graphics, ctx: Ctx & { options: { rows?: number; 
   const aw = ts * 0.8;
   const timeFont = { size: Math.round(ts * 0.78), family: sans };
   const smallest = (sizes: number[]) => Math.min(...sizes);
+  /** Every row of every column, each column drawn as if it were the first one; then "+N more". */
+  const eachRow = (paint: (row: Box, i: number) => void) => {
+    for (const col of columns) {
+      g.save();
+      g.translate(col.box.x - box.x, 0);
+      col.plan.rows.forEach((row, i) => paint(row, col.from + i));
+      g.restore();
+      drawMore(g, ctx, col.plan, { indent: x0 - box.x });
+    }
+  };
 
   // Too narrow for the destination beside the identifier: it goes under it, the whole width. Then
   // every identifier at one size and every destination at one size.
@@ -354,7 +395,7 @@ export function paintRecent(g: Graphics, ctx: Ctx & { options: { rows?: number; 
     const small = base * 0.8;
     const dx = x0 + small * 1.1;
     const toSize = smallest(rows.map((cl) => fitLine(g, kit, cl.to, right - dx, { size: base, family: bold })));
-    plan.rows.forEach((row, i) => {
+    eachRow((row, i) => {
       const call = rows[i]!;
       const newest = markNewest && i === 0;
       const fresh = isFresh(call, now, look.highlightMs);
@@ -367,7 +408,6 @@ export function paintRecent(g: Graphics, ctx: Ctx & { options: { rows?: number; 
       arrow(g, x0 + small * 0.4, y2 - small * 0.34, small * 0.8, newest && fresh ? c.accent : c.inkFaint);
       kit.drawTracked(g, call.to, dx, y2, { size: toSize, family: bold, color: newest ? c.ink : c.inkDim });
     });
-    drawMore(g, ctx, plan, { indent: x0 - box.x });
     return;
   }
 
@@ -378,13 +418,14 @@ export function paintRecent(g: Graphics, ctx: Ctx & { options: { rows?: number; 
   const timeW = Math.max(...times.map((tm) => kit.measureTracked(g, tm, timeFont))) + ts * 0.5;
   // The destination first: the times step aside (all of them) before the destinations shrink much.
   const fitAll = (room: number) => smallest(rows.map((cl) => fitLine(g, kit, cl.to, room, { size: ts, family: bold })));
-  let showTime = !detailed;
-  let toSize = fitAll(right - dx - (detailed ? 0 : timeW));
-  if (!detailed && toSize < ts * 0.8) {
+  // In a detailed row they have the second line to go to, so they step aside sooner.
+  let showTime = true;
+  let toSize = fitAll(right - dx - timeW);
+  if (toSize < ts * (detailed ? 0.95 : 0.8)) {
     showTime = false;
     toSize = fitAll(right - dx);
   }
-  plan.rows.forEach((row, i) => {
+  eachRow((row, i) => {
     const call = rows[i]!;
     const newest = markNewest && i === 0;
     const fresh = isFresh(call, now, look.highlightMs);
@@ -398,7 +439,7 @@ export function paintRecent(g: Graphics, ctx: Ctx & { options: { rows?: number; 
     kit.drawTracked(g, call.to, dx, line1Y, { size: toSize, family: bold, color: newest ? c.ink : c.inkDim });
     if (showTime) kit.drawTracked(g, times[i]!, right, line1Y, { ...timeFont, color: c.inkFaint, align: 'right' });
     if (detailed) {
-      const parts = [detailOf(call, look), times[i], call.count >= 2 ? nthCall(call.count, ctx.locale) : ''].filter(Boolean).join(' · ');
+      const parts = [detailOf(call, look), showTime ? '' : times[i], call.count >= 2 ? nthCall(call.count, ctx.locale) : ''].filter(Boolean).join(' · ');
       const font = { size: plan.detailSize, family: sans };
       kit.drawTracked(g, kit.truncate(g, parts, right - x0, font), x0, row.y + row.h * 0.82, { ...font, color: c.inkFaint });
     } else if (showTime && look.showService && call.service) {
@@ -409,5 +450,4 @@ export function paintRecent(g: Graphics, ctx: Ctx & { options: { rows?: number; 
       if (rest > ts * 3) kit.drawTracked(g, kit.truncate(g, call.service, rest, font), dx + used + ts * 0.6, line1Y, { ...font, color: c.inkFaint });
     }
   });
-  drawMore(g, ctx, plan, { indent: x0 - box.x });
 }
